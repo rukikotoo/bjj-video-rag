@@ -1,0 +1,27 @@
+# Never commit raw copyrighted databases, transcripts, or media files to public repos!
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+kb/
+work/
+transcripts/
+tmp_audio/
+*.mp4
+*.m4a
+*.mp3
+*.wav
+*.srt
+*.ass
+*.json
+!extension/bili_bjj_subtitles/manifest.json
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db

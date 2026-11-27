@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "BJJ Danaher 双语字幕挂载器 (BV1yt4y1H72r)",
+  "version": "1.0.0",
+  "description": "在 B站《John Danaher 六大降服系统》播放页自动挂载本地中英双语字幕（支持 48 分 P 自动切换、全屏、倍速同步）。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/BV1yt4y1H72r*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "subtitles/*.json"
+      ],
+      "matches": [
+        "https://www.bilibili.com/*"
+      ]
+    }
+  ]
+}
