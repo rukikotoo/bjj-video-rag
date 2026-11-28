@@ -1,6 +1,6 @@
 # 🥋 BJJ Video RAG Toolkit — 200-Hour Instructional Local Knowledge Base
 
-> Turn 200+ hours of long-form Brazilian Jiu-Jitsu (BJJ) video instructionals into a **~40 MB local bilingual RAG dictionary** with **exact-second video deep links** — zero 100 GB video hoarding, zero cloud ASR bills.
+> Turn 200+ hours of long-form Brazilian Jiu-Jitsu (BJJ) video instructionals into a **33 MB local bilingual RAG dictionary** with **exact-second video deep links** — zero 100 GB video hoarding, zero cloud ASR bills.
 
 [English](#english-overview) | [简体中文](#简体中文说明)
 
@@ -17,7 +17,7 @@
 
 ### 核心特性
 
-- **极简空间占用（200 小时 → ~40 MB）**：采用滚动缓冲流水线，仅拉取纯音频（本地临时上限 ≤ 8 个文件 / ~500 MB），本地 GPU（`faster-whisper`）25 倍速转录后**实时写入 SQLite FTS5 数据库并立刻删除音频**，硬盘零视频囤积。
+- **极简空间占用（实测 199.4 小时 / 164 集 / 8,448 切片 → 仅 33.1 MB）**：采用滚动缓冲流水线，仅拉取纯音频（本地临时上限 ≤ 8 个文件 / ~500 MB），本地 GPU（`faster-whisper-small`, RTX 4060 实测 ~24–30× 倍速）转录后**实时写入 SQLite FTS5 数据库并立刻删除音频**，硬盘零视频囤积。
 - **中英双语柔术检索**：内置巴西柔术中英专业术语同义词扩展（如搜 `达斯绞` 自动扩展匹配 `darce / inverted kata-gatame`；搜 `骑乘位 棘轮` 精准命中 `mount + ratchet`），支持纯中文直接检索英文原稿。
 - **精确到秒的视频直链**：每条检索结果自动生成带时间戳的跳转链接（如 `...?p=20&t=3084`），点开即跳到对应示范那一秒。
 - **隐私与版权友好架构（可查不露源）**：
@@ -34,7 +34,7 @@ flowchart LR
     V["长视频源 (B站 / 本地音频)"] -->|"仅拉取纯音频 (≤8文件缓冲)"| DL["kb_audio_dl.py"]
     DL -->|"RTX GPU 25x 实时转录"| ASR["kb_audio_asr.py (faster-whisper)"]
     ASR -->|"立刻删除临时音频"| DEL["0 GB 视频残留"]
-    ASR -->|"~95s 语义切片入库"| DB[("SQLite FTS5<br/>danaher_kb.db (~40MB)")]
+    ASR -->|"~95s 语义切片入库"| DB[("SQLite FTS5<br/>danaher_kb.db (33.1MB)")]
     DB --> CLI["命令行检索 (kb_tool.py)"]
     DB --> WEB["只读限流 Web 搜索 UI (app.py)"]
     DB --> AI["AI Agent / LLM 问答 + 秒级视频直链"]
@@ -83,7 +83,7 @@ python scripts/kb_audio_asr.py
 
 ## English Overview
 
-**BJJ Video RAG Toolkit** converts hundreds of hours of long-form grappling / BJJ instructional videos into a lightweight **~40 MB SQLite FTS5 searchable knowledge base** with exact-second timestamp deep links.
+**BJJ Video RAG Toolkit** converts ~200 hours of long-form grappling / BJJ instructional videos into a lightweight **33 MB SQLite FTS5 searchable knowledge base** (benchmarked: 21 courses / 164 episodes / 199.4 hours / 8,448 chunks) with exact-second timestamp deep links.
 
 - **Zero video hoarding**: Rolling-buffer audio-only downloader + local CUDA `faster-whisper` transcription (~25× realtime on an RTX 4060) → live SQLite FTS5 ingestion → instant audio deletion.
 - **Bilingual EN/ZH BJJ Search**: Built-in BJJ terminology synonym expansion lets you query in Chinese or English across English transcripts.
